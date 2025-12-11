@@ -1,16 +1,54 @@
-# React + Vite
+# Choropleth Map — Project Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains a Choropleth Map implementation built as part of the FreeCodeCamp Data Visualization certification (project #4). The visualization is implemented with React and D3 and focuses on rendering county-level educational attainment across the United States.
 
-Currently, two official plugins are available:
+## What I implemented (JSX / D3)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- The main component is `src/components/ChoroplethMap.jsx`.
+- I integrated D3 inside a React functional component using the `useEffect` hook and an SVG element referenced with `useRef`.
+- Data fetching:
+	- Education data is loaded from FreeCodeCamp's JSON: `for_user_education.json`.
+	- Geographic/topology data is loaded from `counties.json` and converted to GeoJSON features using `topojson-client`'s `feature` helper.
+- Map rendering:
+	- Used `d3.geoPath()` to generate SVG path `d` attributes for counties and state borders.
+	- Counties are drawn as `<path>` elements with a `class` of `county` and filled by a D3 color scale.
+	- State borders are drawn on top as stroked paths with `fill: none`.
 
-## React Compiler
+## D3-specific details
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Color scale: a quantize/threshold scale based on the percentage of residents with a bachelor's degree or higher. I used `d3.schemeGreens[9]` to generate the color buckets.
+- Legend:
+	- I build a discrete legend by creating colored rectangles for each scale bucket and draw an axis below the legend using `d3.axisBottom` mapped to a linear scale.
+	- Positioning the legend correctly inside the SVG required calculating the transform so the axis stays visible within the SVG viewport.
+- Tooltip: a small HTML tooltip (`#tooltip`) is updated on mouseover/mouseout to show the county name, state, and percentage value.
 
-## Expanding the ESLint configuration
+## React integration notes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- I kept D3 responsible for calculations and DOM drawing inside the SVG while React manages the component lifecycle. All D3 operations happen inside `useEffect` so they run after the component mounts.
+- The SVG is a plain DOM element (not controlled by React state); this reduces re-renders and keeps D3's direct DOM manipulations straightforward.
+
+## What I experimented with / learned
+
+- Integrating D3 with React using `useRef` and `useEffect`.
+- Working with TopoJSON and converting it to GeoJSON features with `topojson-client`.
+- Using `d3.geoPath()` to render complex geographic shapes and control rendering order (counties first, state borders later).
+- Building legend components with discrete color buckets and a corresponding axis.
+
+## Project context
+
+- This is the fourth project in the FreeCodeCamp Data Visualization certification.
+- The goal was to practice mapping and geographic visualizations, and to demonstrate knowledge of D3 scales, axes, geoPath, and integrating D3 into a React app.
+
+## Files of interest
+
+- `src/components/ChoroplethMap.jsx` — main visualization component (data fetching, map drawing, legend, tooltip).
+- `src/components/ChoroplethMap.css` — minimal styles for the tooltip and page layout.
+- `index.html`, `src/main.jsx` — project entry points used by Vite.
+
+## Demo
+
+I will add a live demo link here later.
+
+----
+
+
