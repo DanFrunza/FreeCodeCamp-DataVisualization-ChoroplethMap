@@ -47,7 +47,7 @@ This repository contains a Choropleth Map implementation built as part of the Fr
 
 ## Demo
 
-I will add a live demo link here later.
+[https://danfrunza.me/FreeCodeCamp-DataVisualization-ChoroplethMap/](https://danfrunza.me/FreeCodeCamp-DataVisualization-ChoroplethMap/)
 
 ----
 
